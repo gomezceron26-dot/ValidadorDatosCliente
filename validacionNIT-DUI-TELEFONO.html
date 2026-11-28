@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <input
+      type="text"
+      id="identificacion"
+      placeholder="Ingrese DUI,NIT, Telefono"
+      style="width: 500px; padding: 10px"
+    />
+
+    <br />
+    <br />
+    <span id="descripcion">Sin determinar</span>
+
+    <script
+      src="https://code.jquery.com/jquery-3.8.0.min.js"
+      integrity="sha256-Qsm+tn0R947bY3ltDZv7B00PwaILR61y/Lf7Dz3Gpv4="
+      crossorigin="anonymous"
+    ></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.mask/1.14.16/jquery.mask.min.js"></script>
+
+    <script>
+      let identificacion = document.querySelector("#identificacion");
+      let $descripcion = document.querySelector("#descripcion");
+      let descripcion = "Telefono";
+
+      identificacion.addEventListener("keyup", function (e) {
+        let strInput = e.target.value.trim();
+
+        //si el valor ingresado no es mayor o igual a 4
+        let primerCaracter = strInput[0];
+        let regexDigitoTelefono = /^[267]$/;
+        let regexNit = /^[0-9]{4}-/;
+        let regexDUI = /^[0-9]{8}-/;
+
+        if (e.keyCode == 48 || strInput.length == 0) {
+          $("#identificacion").unmask();
+        }
+
+        //si es un string no hacer nada
+        if (isNaN(primerCaracter)) return;
+
+        //###################################     ###################################
+        //validando telefono
+        if (regexDigitoTelefono.test(primerCaracter)) {
+          $descripcion.innerText = "Telefono";
+
+          $("#identificacion").mask("N000-0000", {
+            translation: {
+              N: { pattern: /[267]/ },
+            },
+          });
+          return;
+        }
+
+        //###################################     ###################################
+
+        //validando nit
+        if (regexNit.test(strInput)) {
+          $descripcion.innerText = "NIT";
+
+          $("#identificacion").mask("0000-000000-000-0");
+          return;
+        }
+
+        //###################################     ###################################
+        //validando dui
+        if (regexDUI.test(strInput)) {
+          $descripcion.innerText = "DUI";
+
+          $("#identificacion").mask("00000000-0");
+          return;
+        }
+
+        //###################################     ###################################
+        $descripcion.innerText = "Sin determinar";
+      });
+    </script>
+  </body>
+</html>
